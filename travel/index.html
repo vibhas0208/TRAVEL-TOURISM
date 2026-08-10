@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayantra — AI Trip Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Ayantra</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#planner">AI Trip Planner</a>
+    </nav>
+
+    <button class="nav-btn" onclick="scrollToPlanner()">Plan my trip</button>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+      <p class="eyebrow">ALL OF INDIA</p>
+
+      <h1>
+        Every journey across India,
+        <span>planned around your budget.</span>
+      </h1>
+
+      <p class="hero-text">
+        Tell us how many days you have, what you want to spend
+        and what you love. Our trip planner creates a day-by-day
+        itinerary with stays, food and estimated costs.
+      </p>
+
+      <div class="hero-buttons">
+        <button onclick="scrollToPlanner()" class="primary-btn">
+          Plan my trip
+        </button>
+
+        <button onclick="scrollToDestinations()" class="secondary-btn">
+          Browse destinations
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- DESTINATIONS -->
+  <section class="destinations" id="destinations">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">FEATURED</p>
+        <h2>Where travellers are heading</h2>
+      </div>
+
+      <input
+        type="text"
+        id="searchBox"
+        placeholder="Search destination..."
+        onkeyup="searchDestinations()"
+      >
+    </div>
+
+
+    <div class="destination-grid" id="destinationGrid">
+
+      <div class="destination-card" data-name="jaipur rajasthan">
+        <div class="card-image jaipur"></div>
+
+        <div class="card-content">
+          <p>RAJASTHAN</p>
+          <h3>Jaipur</h3>
+
+          <p>
+            Pink city of forts, bazaars and royal courtyards
+          </p>
+
+          <div class="tags">
+            <span>Heritage</span>
+            <span>Culture</span>
+            <span>Food</span>
+          </div>
+
+          <div class="price">₹2,500/day</div>
+        </div>
+      </div>
+
+
+      <div class="destination-card" data-name="agra uttar pradesh">
+        <div class="card-image agra"></div>
+
+        <div class="card-content">
+          <p>UTTAR PRADESH</p>
+          <h3>Agra</h3>
+
+          <p>
+            The Taj Mahal and the last Mughal skyline
+          </p>
+
+          <div class="tags">
+            <span>Heritage</span>
+            <span>Culture</span>
+          </div>
+
+          <div class="price">₹2,000/day</div>
+        </div>
+      </div>
+
+
+      <div class="destination-card" data-name="leh ladakh">
+        <div class="card-image ladakh"></div>
+
+        <div class="card-content">
+          <p>LADAKH</p>
+          <h3>Leh–Ladakh</h3>
+
+          <p>
+            High desert passes, monasteries and cobalt lakes
+          </p>
+
+          <div class="tags">
+            <span>Adventure</span>
+            <span>Nature</span>
+            <span>Spiritual</span>
+          </div>
+
+          <div class="price">₹3,500/day</div>
+        </div>
+      </div>
+
+
+      <div class="destination-card" data-name="varanasi uttar pradesh">
+        <div class="card-image varanasi"></div>
+
+        <div class="card-content">
+          <p>UTTAR PRADESH</p>
+          <h3>Varanasi</h3>
+
+          <p>
+            Ganga aartis and the ancient ghats
+          </p>
+
+          <div class="tags">
+            <span>Spiritual</span>
+            <span>Culture</span>
+            <span>Food</span>
+          </div>
+
+          <div class="price">₹1,800/day</div>
+        </div>
+      </div>
+
+
+      <div class="destination-card" data-name="goa">
+        <div class="card-image goa"></div>
+
+        <div class="card-content">
+          <p>GOA</p>
+          <h3>Goa</h3>
+
+          <p>
+            Konkan coast, Portuguese lanes and beaches
+          </p>
+
+          <div class="tags">
+            <span>Beaches</span>
+            <span>Food</span>
+            <span>Culture</span>
+          </div>
+
+          <div class="price">₹3,000/day</div>
+        </div>
+      </div>
+
+
+      <div class="destination-card" data-name="udaipur rajasthan">
+        <div class="card-image udaipur"></div>
+
+        <div class="card-content">
+          <p>RAJASTHAN</p>
+          <h3>Udaipur</h3>
+
+          <p>
+            Lake palaces mirrored in the Aravallis
+          </p>
+
+          <div class="tags">
+            <span>Heritage</span>
+            <span>Culture</span>
+            <span>Nature</span>
+          </div>
+
+          <div class="price">₹2,800/day</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PLANNER -->
+  <section class="planner" id="planner">
+
+    <div class="planner-heading">
+      <p class="eyebrow">AI TRIP PLANNER</p>
+
+      <h2>Build your perfect India trip</h2>
+
+      <p>
+        Tell us your destination, budget and number of days.
+      </p>
+    </div>
+
+
+    <div class="planner-box">
+
+      <label>Destination</label>
+
+      <select id="destination">
+        <option value="Jaipur">Jaipur</option>
+        <option value="Agra">Agra</option>
+        <option value="Ladakh">Leh–Ladakh</option>
+        <option value="Varanasi">Varanasi</option>
+        <option value="Goa">Goa</option>
+        <option value="Udaipur">Udaipur</option>
+      </select>
+
+
+      <label>Number of days</label>
+
+      <input
+        type="number"
+        id="days"
+        min="1"
+        max="30"
+        value="3"
+      >
+
+
+      <label>Budget (₹)</label>
+
+      <input
+        type="number"
+        id="budget"
+        min="1000"
+        value="10000"
+      >
+
+
+      <label>What do you enjoy?</label>
+
+      <select id="interest">
+        <option>Culture & Heritage</option>
+        <option>Nature</option>
+        <option>Adventure</option>
+        <option>Food</option>
+        <option>Spirituality</option>
+        <option>Beaches</option>
+      </select>
+
+
+      <button class="generate-btn" onclick="generateTrip()">
+        Generate my itinerary
+      </button>
+
+    </div>
+
+
+    <div id="result" class="result"></div>
+
+  </section>
+
+
+  <!-- COMING NEXT -->
+  <section class="coming">
+
+    <p class="eyebrow">COMING NEXT</p>
+
+    <h2>The rest of the atlas</h2>
+
+    <div class="feature-grid">
+
+      <div>
+        <h3>Interactive attractions map</h3>
+        <p>
+          Discover nearby hotels, attractions, hospitals
+          and transport.
+        </p>
+      </div>
+
+      <div>
+        <h3>AR / VR monuments</h3>
+        <p>
+          Explore Indian heritage through interactive
+          3D experiences.
+        </p>
+      </div>
+
+      <div>
+        <h3>Voice assistant</h3>
+        <p>
+          Ask about your trip using your preferred language.
+        </p>
+      </div>
+
+      <div>
+        <h3>Weather outlook</h3>
+        <p>
+          Add weather information to every day of your plan.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>Ayantra</h2>
+    <p>Plan India, one journey at a time.</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
